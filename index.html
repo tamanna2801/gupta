@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Memories</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: background 1s ease;
+    }
+
+    section {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 40px 20px;
+      max-width: 1000px;
+      animation: fadeIn 1s ease;
+      font-size: 2.5em;
+      font-weight: 900;
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    section.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .typing-text {
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #fff;
+      animation: typing 3s steps(40, end), blink-caret 0.7s step-end infinite;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink-caret {
+      0%, 100% { border-color: transparent }
+      50% { border-color: white; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    button {
+      padding: 12px 24px;
+      margin-top: 30px;
+      font-size: 1.2em;
+      background-color: rgba(255, 255, 255, 0.9);
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #ffecd6;
+    }
+
+    a.image-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #000;
+      font-weight: bold;
+      font-size: 0.8em;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background-color: yellow;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .tap-sticker {
+      font-size: 0.5em;
+      color: red;
+      animation: pop 1.2s infinite;
+      position: relative;
+      top: -10px;
+    }
+
+    @keyframes pop {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    .bg1 { background-image: url('bg1.jpg'); }
+    .bg2 { background-image: url('bg2.jpg'); }
+    .bg3 { background-image: url('bg3.jpg'); }
+    .bg4 { background-image: url('bg4.jpg'); }
+    .bg5 { background-image: url('bg5.jpg'); }
+    .bg6 { background-image: url('bg6.jpg'); }
+    .bg7 { background-image: url('bg7.jpg'); }
+    .bg8 { background-image: url('bg8.jpg'); }
+    .bg9 { background-image: url('bg9.jpg'); }
+    .bg10 { background-image: url('bg10.jpg'); }
+
+    .bg-decor::before {
+      content: '✨ 🌸 ✨';
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2em;
+      opacity: 0.5;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-20px); }
+      100% { transform: translateX(-50%) translateY(0); }
+    }
+
+    .light-text {
+      color: #111;
+      text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.7);
+    }
+
+    .page2-text {
+      color: skyblue;
+      background-color: white;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border-right: 4px solid #de3163;
+      text-shadow: none;
+    }
+
+    .page3-highlight {
+      background-color: #ffccdd;
+      padding: 10px 20px;
+      border-radius: 12px;
+      color: #333;
+      text-shadow: none;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="active bg1 bg-decor">
+    <div class="typing-text">😶 Pehle din bilkul baat na karna 😂</div>
+    <div class="typing-text">Or uske baad tera chup na hona </div>
+    <div class="typing-text">(kyuki main to bolti hi nahi hu)</div>
+    <button onclick="next()">➡️</button>
+  </section>
+
+  <section class="bg2 bg-decor">
+    <div class="typing-text page2-text">📈 Roj market related terms btana</div>
+    <div class="typing-text page2-text">🙂 Or bolna nahi samjh aaraha firbhi sun 😂</div>
+    <button onclick="next()">➡️</button>
+  </section>
+
+  <section class="bg3 bg-decor">
+    <div class="typing-text page3-highlight">🍗 Or fir KFC ki ek treat</div>
+    <div class="typing-text page3-highlight">🤩 Saalon baad merko non-veg try karana</div>
+    <button onclick="next()">➡️</button>
+  </section>
+
+  <section class="bg4 bg-decor">
+    <div class="typing-text">🚆 Jaate hue train mein kabhi chilli potato, </div>
+    <div class="typing-text">kabhi French fries and patties enjoy karna...</div>
+    <button onclick="next()">➡️</button>
+  </section>
+
+  <section class="bg5 bg-decor">
+    <div class="typing-text">😅 fir jo train se giri thi,</div>
+    <div class="typing-text">it's still an unsolved mystery...</div>
+    <div class="typing-text">🛵 Or Haan yaar thank you us din</div>
+    <div class="typing-text">bike pe ghar chrdne ke liye</div>
+    <button onclick="next()">➡️</button>
+  </section>
+
+  <!-- ✅ Page 6 with Tap Highlight and Sticker -->
+  <section class="bg6 bg-decor">
+    <div class="typing-text">🌧️ Baarish mein bheeg ke sidhio pe chilli potato</div>
+    <div class="typing-text">khaana was the Best memory 😇</div>
+    <div class="tap-sticker">👇 Tap Here!</div>
+    <a class="image-link" href="rainy-chillipotato.jpg" target="_blank">📸 Tap ✨</a>
+    <button onclick="next()">➡️</button>
+  </section>
+
+  <section class="bg7 bg-decor">
+    <div class="typing-text">🚶‍♀️ Paidel Badli railway station se </div>
+    <div class="typing-text">Jail road tak jana kaise bhul jau 😂</div>
+    <div class="typing-text">🎢 Faaltu mein park mein jo ghuma diya tha</div>
+    <button onclick="next()">➡️</button>
+  </section>
+
+  <section class="bg8 bg-decor">
+    <div class="typing-text">📲 Ghar pohoch ke message karne ki adat lgaai</div>
+    <div class="typing-text">🤣 Ab bhi kai baar hostel aake</div>
+    <div class="typing-text">kardeti hu papa ko</div>
+    <button onclick="next()"> ➡️</button>
+  </section>
+
+  <section class="bg9 bg-decor">
+    <div class="typing-text light-text">👋 And then came the last meet up for </div>
+    <div class="typing-text light-text">this time and the bike ride</div>
+    <button onclick="next()">➡️</button>
+  </section>
+
+  <section class="bg10 bg-decor">
+    <div class="typing-text light-text">🫶 Really enjoyed your company</div>
+    <div class="typing-text light-text">💫 Created a lot of memories in 1 month...</div>
+    <div class="typing-text light-text">😇 Meet you again soon...</div>
+    <button onclick="restart()">🔁 Restart</button>
+  </section>
+
+  <script>
+    let current = 0;
+    const sections = document.querySelectorAll("section");
+
+    function next() {
+      if (current < sections.length - 1) {
+        sections[current].classList.remove("active");
+        current++;
+        sections[current].classList.add("active");
+        resetTyping();
+      }
+    }
+
+    function restart() {
+      sections[current].classList.remove("active");
+      current = 0;
+      sections[current].classList.add("active");
+      resetTyping();
+    }
+
+    function resetTyping() {
+      const lines = document.querySelectorAll('.typing-text');
+      lines.forEach(line => {
+        line.style.animation = 'none';
+        void line.offsetWidth;
+        line.style.animation = '';
+      });
+    }
+  </script>
+
+</body>
+</html>
